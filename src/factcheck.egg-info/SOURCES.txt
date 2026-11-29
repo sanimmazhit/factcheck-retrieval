@@ -1,0 +1,6 @@
+pyproject.toml
+src/factcheck/__init__.py
+src/factcheck.egg-info/PKG-INFO
+src/factcheck.egg-info/SOURCES.txt
+src/factcheck.egg-info/dependency_links.txt
+src/factcheck.egg-info/top_level.txt

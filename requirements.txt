@@ -1,0 +1,8 @@
+pandas
+numpy
+matplotlib
+scikit-learn
+tqdm
+rank-bm25
+sentence-transformers
+ipykernel
