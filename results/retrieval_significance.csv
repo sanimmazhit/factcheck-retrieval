@@ -1,0 +1,7 @@
+comparison,metric,diff,ci_low,ci_high,significant,group
+dense - bm25,recall@1,0.1,0.066,0.133,True,All claims
+dense - hybrid,recall@1,0.026,-0.002,0.053,False,All claims
+dense - bm25,recall@1,0.107,0.023,0.192,True,With number
+dense - hybrid,recall@1,0.044,-0.023,0.114,False,With number
+dense - bm25,recall@1,0.162,0.044,0.279,True,With negation
+dense - hybrid,recall@1,0.088,0.0,0.191,False,With negation
