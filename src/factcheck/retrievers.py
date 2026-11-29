@@ -59,3 +59,23 @@ class DenseRetriever:
         scores = self.doc_emb @ q
         top = np.argsort(scores)[::-1][:k]
         return [self.doc_ids[i] for i in top]
+
+
+class HybridRetriever:
+    """Combines two retrievers with Reciprocal Rank Fusion (RRF)."""
+
+    name = "hybrid"
+
+    def __init__(self, lexical, dense, rrf_k: int = 60, depth: int = 100):
+        self.lexical = lexical
+        self.dense = dense
+        self.rrf_k = rrf_k
+        self.depth = depth
+
+    def search(self, claim: str, k: int = 10) -> list[int]:
+        """Fuse the two ranked lists and return the top k documents."""
+        scores = {}
+        for retriever in (self.lexical, self.dense):
+            for rank, doc_id in enumerate(retriever.search(claim, k=self.depth), start=1):
+                scores[doc_id] = scores.get(doc_id, 0) + 1 / (self.rrf_k + rank)
+        return sorted(scores, key=scores.get, reverse=True)[:k]
