@@ -3,6 +3,7 @@
 **Author:** Sanim Mazhit (Student ID 33176A) · Master's Degree in Data Science for Economics, Università degli Studi di Milano
 
 Final project for *Natural Language Processing* (2026–27), Track 2: Fact-Checking and Retrieval.
+
 📄 **Full report:** [report.pdf](report.pdf)  
 📊 **Presentation slides:** [presentation.pptx](presentation.pptx)
 
@@ -82,7 +83,7 @@ scripts/         data download and the long verification run
 notebooks/       experiments and analysis (import from src/)
 results/         CSV results and figures
 report.pdf       the final report
-presentation.pptx the slides of the 10-minute talk
+presentation.pptx 
 ```
 
 ## Limitations
