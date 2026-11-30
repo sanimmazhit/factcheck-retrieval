@@ -1,6 +1,6 @@
 # Finding It Is Not Enough: Retrieval and Verification Errors in LLM-Based Scientific Fact-Checking
 
-**Author:** Sanim Mazhit (Student ID 33176A) · Master's Degree in Data Science for Economics and Health, Università degli Studi di Milano
+**Author:** Sanim Mazhit (Student ID 33176A) · Master's Degree in Data Science for Economics, Università degli Studi di Milano
 
 Final project for *Natural Language Processing* (2026–27), Track 2: Fact-Checking and Retrieval.
 📄 **Full report:** [report.pdf](report.pdf)
