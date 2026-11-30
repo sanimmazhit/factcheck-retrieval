@@ -29,18 +29,28 @@ def _save(fig, filename: str) -> None:
     fig.savefig(FIG_DIR / filename, dpi=300, bbox_inches="tight")
 
 
+NAMES = {
+    "gold": "Gold document",
+    "bm25": "BM25",
+    "bm25_stem": "BM25 + stemming",
+    "dense": "Dense",
+}
+
+
 def plot_error_attribution(errors: pd.DataFrame, filename: str = "error_attribution.png"):
     """Stacked bars: share of claims that are correct, retrieval errors, verification errors."""
     order = ["correct", "retrieval error", "verification error"]
+    conditions = [c for c in ["bm25", "bm25_stem", "dense"] if c in set(errors["condition"])]
     share = pd.crosstab(errors["condition"], errors["category"], normalize="index") * 100
-    share = share.reindex(index=["bm25", "dense"], columns=order, fill_value=0)
+    share = share.reindex(index=conditions, columns=order, fill_value=0)
+    labels = [f"{NAMES[c]} pipeline" for c in conditions]
 
-    fig, ax = plt.subplots(figsize=(7, 2.2))
+    fig, ax = plt.subplots(figsize=(7, 0.8 + 0.7 * len(conditions)))
     left = np.zeros(len(share))
     label_colors = ["white", TEXT, TEXT]
     for color, label_color, cat in zip(SERIES, label_colors, order):
         values = share[cat].to_numpy()
-        ax.barh(["BM25 pipeline", "Dense pipeline"], values, left=left, height=0.55,
+        ax.barh(labels, values, left=left, height=0.55,
                 color=color, edgecolor="white", linewidth=2, label=cat.capitalize())
         for y, (start, v) in enumerate(zip(left, values)):
             if v >= 4:
@@ -59,11 +69,11 @@ def plot_error_attribution(errors: pd.DataFrame, filename: str = "error_attribut
 
 def plot_negation_effect(stress: pd.DataFrame, filename: str = "negation_effect.png"):
     """Dots with 95% CI whiskers: verification accuracy with vs without negation, per condition."""
-    conditions = ["gold", "dense", "bm25"]
-    names = ["Gold document", "Dense top-1", "BM25 top-1"]
+    conditions = [c for c in ["gold", "dense", "bm25_stem", "bm25"] if c in set(stress["condition"])]
+    names = [NAMES[c] if c == "gold" else f"{NAMES[c]} top-1" for c in conditions]
     groups = [("No negation", SERIES[0]), ("With negation", SERIES[1])]
 
-    fig, ax = plt.subplots(figsize=(6, 3.2))
+    fig, ax = plt.subplots(figsize=(1.9 * len(conditions) + 0.5, 3.2))
     x = np.arange(len(conditions))
     for i, (group, color) in enumerate(groups):
         d = stress[stress["group"] == group].set_index("condition").loc[conditions]

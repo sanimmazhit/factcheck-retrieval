@@ -26,6 +26,7 @@ def main() -> None:
     conditions = {
         "gold": None,
         "bm25": BM25Retriever(sf.corpus),
+        "bm25_stem": BM25Retriever(sf.corpus, stem=True),
         "dense": DenseRetriever(sf.corpus),
     }
 

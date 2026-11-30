@@ -18,10 +18,10 @@ claim ──► search (BM25 / dense / hybrid) ──► top abstract ──► 
 
 ## Main results
 
-| | BM25 | Dense | Hybrid |
-|---|---|---|---|
-| Retrieval recall@1 (693 claims) | 0.69 | **0.79** | 0.77 |
-| Verification accuracy (1,109 claims) | 0.60 | **0.64** | – |
+| | BM25 | BM25 + stemming | Dense | Hybrid |
+|---|---|---|---|---|
+| Retrieval recall@1 (693 claims) | 0.69 | 0.74 | **0.79** | 0.77 |
+| Verification accuracy (1,109 claims) | 0.60 | 0.61 | **0.64** | – |
 
 With the correct abstract, the LLM reaches 0.66 accuracy (always answering SUPPORT would give 0.41).
 
@@ -36,7 +36,7 @@ Claims with negation are found just as well by search, but verified much worse: 
 ![Negation effect](results/figures/negation_effect.png)
 
 ### 3. Other findings
-- Dense beats BM25 significantly (paired bootstrap); naive hybrid fusion brings no measurable gain.
+- Dense beats BM25 significantly, even after adding stemming and stopword removal to BM25 (recall@1 0.79 vs 0.74); naive hybrid fusion brings no measurable gain.
 - Numbers in claims do not measurably hurt retrieval or verification.
 - The negation detector was checked by hand on 40 claims: no false alarms, one miss.
 
