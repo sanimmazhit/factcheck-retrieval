@@ -10,7 +10,8 @@ NEGATION_WORDS = {
 
 
 def has_number(claim: str) -> bool:
-    """True if a word starts with a digit (e.g. '5%', '1,000'), so gene names like 'CHEK2' do not count."""    return bool(re.search(r"\b\d", claim))
+    """True if a word starts with a digit (e.g. '5%', '1,000'), so gene names like 'CHEK2' do not count."""    
+    return bool(re.search(r"\b\d", claim))
 
 
 def has_negation(claim: str) -> bool:

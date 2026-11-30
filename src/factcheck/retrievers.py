@@ -4,29 +4,39 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from nltk.stem import PorterStemmer
 from rank_bm25 import BM25Okapi
 from sentence_transformers import SentenceTransformer
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS
 
 CACHE_DIR = Path(__file__).resolve().parents[2] / "data" / "cache"
+STEMMER = PorterStemmer()
 
 
-def tokenize(text: str) -> list[str]:
-    """Lowercase the text and split it into words."""
-    return re.findall(r"\w+", text.lower())
+def tokenize(text: str, stem: bool = False) -> list[str]:
+    """Lowercase the text and split it into words.
+
+    If stem is True, also drop common stopwords and reduce words to their stem
+    (e.g. "mutations" -> "mutat"), so different forms of a word can match.
+    """
+    words = re.findall(r"\w+", text.lower())
+    if not stem:
+        return words
+    return [STEMMER.stem(w) for w in words if w not in ENGLISH_STOP_WORDS]
 
 
 class BM25Retriever:
     """Lexical retriever: scores documents by shared words (BM25)."""
 
-    name = "bm25"
-
-    def __init__(self, corpus: pd.DataFrame):
+    def __init__(self, corpus: pd.DataFrame, stem: bool = False):
+        self.stem = stem
+        self.name = "bm25_stem" if stem else "bm25"
         self.doc_ids = corpus["doc_id"].tolist()
-        self.bm25 = BM25Okapi([tokenize(t) for t in corpus["text"]])
+        self.bm25 = BM25Okapi([tokenize(t, stem) for t in corpus["text"]])
 
     def search(self, claim: str, k: int = 10) -> list[int]:
         """Return the ids of the k best-matching documents."""
-        scores = self.bm25.get_scores(tokenize(claim))
+        scores = self.bm25.get_scores(tokenize(claim, self.stem))
         top = np.argsort(scores)[::-1][:k]
         return [self.doc_ids[i] for i in top]
 
