@@ -1,0 +1,41 @@
+id,claim,label,gold_doc_ids,oracle_doc_id,has_number,has_negation,human
+879,Occupancy of ribosomes by IncRNAs do not make functional peptides.,CONTRADICT,[8426046],8426046,False,True,1
+521,High-sensitivity cardiac troponin T (HSCT-T) dosage may not be diagnostic if the onset of symptoms occurs less than 3 hours before acute myocardial injury (AMI).,SUPPORT,[34873974],34873974,True,True,1
+674,LDL cholesterol has no involvement in the development of cardiovascular disease.,CONTRADICT,[2095573],2095573,False,True,1
+501,Headaches are not correlated with cognitive impairment.,SUPPORT,[17930286],17930286,False,True,1
+1110,Suboptimal nutrition is not predictive of chronic disease,CONTRADICT,[13770184],13770184,False,True,1
+988,Pseudoknots are not evolutionarily conserved in most eukaryotes.,NEI,[],3033830,False,True,1
+452,Gene expression does not vary appreciably across genetically identical cells.,CONTRADICT,"[12804937, 464511]",12804937,False,True,1
+952,Pioglitazone use is not associated with an increased risk of prostate cancer.,CONTRADICT,[3355397],3355397,False,True,1
+909,PKG-la does not have a large impact on expression of pain hypersensitivity in PGK-la knockout mice.,CONTRADICT,[11254556],11254556,False,True,1
+1157,The DESMOND program demonstrates no significant impact on biochemical outcomes.,SUPPORT,[12584053],12584053,False,True,1
+1031,Reduction of Rpl38 alters the composition of the Hox gene mRNAs translation in mice without lowering overall protein synthesis.,SUPPORT,[12486491],12486491,False,True,1
+22,76-85% of people with severe mental disorder receive no treatment in low and middle income countries.,SUPPORT,[6490571],6490571,True,True,1
+437,Functional consequences of genomic alterations due to Myelodysplastic syndrome (MDS) are poorly understood due to the lack of an animal model.,NEI,[],18399038,False,True,1
+1144,Taxation of sugar-sweetened beverages had no effect on the incidence rate of type II diabetes in India.,CONTRADICT,[10071552],10071552,False,True,1
+1004,RANK-RANKL pathway signalling has no known association with development of Aire-expressing medullary thymic epithelial cells.,CONTRADICT,"[301838, 2734421, 3952288]",301838,False,True,1
+702,Localization of PIN1 in the roots of Arabidopsis does not require VPS9a,NEI,[],4350400,False,True,1
+1303,Tirasemtiv has no effect on fast-twitch muscle.,CONTRADICT,[12631697],12631697,False,True,1
+780,Mice that lack Interferon-γ or its receptor are highly susceptible to experimental autoimmune myocarditis.,SUPPORT,"[8246922, 24338780]",8246922,False,True,1
+1112,Sudden death can occur in patients with orthostatic hypertension without cardiac conduction abnormalities.,NEI,[],1686881,False,True,1
+1278,The treatment of cancer patients with co-IR blockade does not cause any adverse autoimmune events.,NEI,[],11335781,False,True,1
+978,Pro-inflammatory cytokines are up repressed during tumor development.,NEI,[],14075252,False,False,0
+491,HNF4A mutations can cause diabetes in mutant carriers by the age of 14 years,NEI,[],56893404,True,False,0
+871,Obesity decreases life quality.,NEI,[],195689316,False,False,0
+685,Lamins are associated with nuclear membrane structure maintenance.,NEI,[],4452659,False,False,0
+448,Gastric infection with Helicobacter pylori increases risk of gastric cancer in humans.,SUPPORT,[2052720],2052720,False,False,0
+1041,Replacement of histone H2A with H2A.Z slows gene activation in yeasts by stabilizing +1 nucleosomes.,CONTRADICT,[25254425],25254425,True,False,0
+484,"H4 G94P proteins induce chromatin assembly, which increases free histones.",NEI,[],14637235,False,False,0
+421,Flexible molecules experience greater steric hindrance in the tumor microenviroment than rigid molecules.,NEI,[],11172205,False,False,0
+602,Increase of p62 in prostate tumor stroma results in defective autophagy.,NEI,[],3701541,False,False,0
+85,Adult tissue-resident macrophages are seeded before birth.,SUPPORT,"[7521113, 22406695]",7521113,False,False,0
+857,Nonsteroidal antinflammatory drugs show potential anticancer indications.,SUPPORT,[43334921],43334921,False,False,0
+265,Clathrin stabilizes the spindle fiber apparatus during mitosis.,SUPPORT,[2033917],2033917,False,False,0
+1262,The repair of Cas9-induced double strand breaks in human DNA is error-prone.,SUPPORT,[44172171],44172171,False,False,0
+647,Integrated care is ineffective at tackling multiple comorbidities.,CONTRADICT,[15041758],15041758,False,False,1
+1271,The severity of cardiac involvement in amyloidosis can be described by the degree of transmurality of late gadolinium enhancement in MRI.,SUPPORT,[13768432],13768432,False,False,0
+253,Chinese individuals with TT homozygosity in the MTHFR gene are less vulnerable to strokes caused by low levels of folate intake.,NEI,[],37424881,False,False,0
+187,British male students are bullied more than British female students.,NEI,[],16855829,False,False,0
+14,5'-nucleotidase metabolizes 6MP.,NEI,[],641786,True,False,0
+1164,The G34R/V mutation creates a hypomethylated phenotype at the H3K36 histone.,NEI,[],4455466,False,False,0
+959,Polymeal nutrition increases cardiovascular mortality.,CONTRADICT,[8780599],8780599,False,False,0
